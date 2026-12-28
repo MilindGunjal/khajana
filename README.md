@@ -20,6 +20,8 @@ Full details: [Features guide (PDF)](docs/KHAjaNA-Features.pdf)
 2. Follow the [Set-up guide (PDF)](docs/KHAjaNA-Setup-Guide.pdf). In short: new Claude chat, attach `index.html`, ask Claude to create an artifact from it unchanged with the capabilities `db`, `downloads`, `user` (profile) and `sample` (with images).
 3. Open the artifact and tap **Load sample data**.
 
+Website: https://milindgunjal.github.io/khajana/
+
 Video walkthrough: [docs/KHAjaNA-Overview.mp4](docs/KHAjaNA-Overview.mp4) (captioned, with voice-over).
 
 ## Sample data
