@@ -56,17 +56,17 @@ a{color:var(--ac)}
 .tort input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
 .tort .tt{display:block;position:relative;width:132px;height:56px;border-radius:28px;background:#e7e1d1;border:2px solid #d4cdb8;overflow:hidden;transition:border-color .4s}
 .tort input:focus-visible+.tt{outline:3px solid var(--ac);outline-offset:3px}
-.tort .gr{position:absolute;inset:0;border-radius:28px;background:radial-gradient(circle at 18% 30%,#fff 0 2.2px,#f6c64a 2.3px 3.4px,transparent 3.5px),radial-gradient(circle at 36% 68%,#fff 0 2.2px,#f29bb4 2.3px 3.4px,transparent 3.5px),radial-gradient(circle at 54% 28%,#fff 0 2.2px,#f6c64a 2.3px 3.4px,transparent 3.5px),radial-gradient(circle at 10% 74%,#fff 0 2.2px,#f29bb4 2.3px 3.4px,transparent 3.5px),repeating-linear-gradient(100deg,#7fcf68 0 9px,#74c45e 9px 18px);transform:scaleX(0);transform-origin:left;transition:transform 1.5s cubic-bezier(.45,.05,.4,1)}
-.tort input:checked+.tt .gr{transform:scaleX(1)}
-.tort .bb{position:absolute;right:12px;top:15px;font-size:22px;line-height:1;transition:transform .5s ease 1.1s,opacity .5s ease 1.1s}
-.tort input:checked+.tt .bb{transform:scale(0) rotate(30deg);opacity:0}
-.tort .tk{position:absolute;left:4px;top:4px;width:44px;height:44px;transition:transform 1.5s cubic-bezier(.45,.05,.4,1)}
-.tort input:checked+.tt .tk{transform:translateX(76px)}
-.tort .tk .sh{fill:#9b9a90;transition:fill .5s}.tort .tk .sp2{stroke:#7d7c73;transition:stroke .5s}
-.tort input:checked+.tt .tk .sh{fill:#3f8a55}.tort input:checked+.tt .tk .sp2{stroke:#2c6b40}
-.tort .tk .hd,.tort .tk .lg2{transition:transform .6s ease .5s,opacity .6s ease .5s;opacity:0}
+.tort .gr{position:absolute;inset:0;border-radius:28px;background:radial-gradient(circle at 18% 30%,#fff 0 2.2px,#f6c64a 2.3px 3.4px,transparent 3.5px),radial-gradient(circle at 36% 68%,#fff 0 2.2px,#f29bb4 2.3px 3.4px,transparent 3.5px),radial-gradient(circle at 54% 28%,#fff 0 2.2px,#f6c64a 2.3px 3.4px,transparent 3.5px),radial-gradient(circle at 10% 74%,#fff 0 2.2px,#f29bb4 2.3px 3.4px,transparent 3.5px),repeating-linear-gradient(100deg,#7fcf68 0 9px,#74c45e 9px 18px);transform:scaleX(0);transform-origin:left;transition:transform 2.6s cubic-bezier(.45,.05,.4,1)}
+.tort input:checked+.tt .gr{transform:scaleX(1);transition-delay:1s}
+.tort .bb{position:absolute;right:12px;top:15px;font-size:22px;line-height:1;transition:transform .6s ease,opacity .6s ease}
+.tort input:checked+.tt .bb{transform:scale(0) rotate(30deg);opacity:0;transition-delay:3.1s}
+.tort .tk{position:absolute;left:4px;top:4px;width:44px;height:44px;transition:transform 2.6s cubic-bezier(.45,.05,.4,1)}
+.tort input:checked+.tt .tk{transform:translateX(76px);transition-delay:1s}
+.tort .tk .sh{fill:#9b9a90;transition:fill .6s ease 3s}.tort .tk .sp2{stroke:#7d7c73;transition:stroke .6s ease 3s}
+.tort input:checked+.tt .tk .sh{fill:#3f8a55;transition-delay:0s}.tort input:checked+.tt .tk .sp2{stroke:#2c6b40;transition-delay:0s}
+.tort .tk .hd,.tort .tk .lg2{transition:transform .9s ease 2.7s,opacity .9s ease 2.7s;opacity:0}
 .tort .tk .hd{transform:translateX(-10px)}.tort .tk .lg2{transform:scaleY(.2);transform-origin:50% 70%}
-.tort input:checked+.tt .tk .hd{opacity:1;transform:none}.tort input:checked+.tt .tk .lg2{opacity:1;transform:none}
+.tort input:checked+.tt .tk .hd{opacity:1;transform:none;transition-delay:.4s}.tort input:checked+.tt .tk .lg2{opacity:1;transform:none;transition-delay:.4s}
 .tort.mv .tk .lg2.a{animation:tw .55s ease-in-out infinite}.tort.mv .tk .lg2.b{animation:tw .55s ease-in-out infinite .27s}
 @keyframes tw{50%{transform:translateY(-2px) rotate(-12deg)}}
 .tort.dis{pointer-events:none}
@@ -105,7 +105,7 @@ const isSlowRest=r=>r.slow===undefined?!r.ff:!!r.slow;
 const RLs=()=>RL().filter(r=>!S.slow||isSlow(r));
 function applySlow(){try{document.documentElement.dataset.slow=S.slow?'1':'0'}catch(e){}}
 function slowTog(on){return `<label class="tort"><input type="checkbox" role="switch" aria-label="Slow mode" ${on?'checked':''} onchange="slowPlay(this)"><span class="tt"><span class="gr"></span><span class="bb">🍓</span><svg class="tk" viewBox="0 0 60 60" aria-hidden="true"><g class="lg2 a"><rect x="14" y="40" width="10" height="11" rx="5" fill="#6aa55c"/></g><g class="lg2 b"><rect x="36" y="40" width="10" height="11" rx="5" fill="#6aa55c"/></g><g class="hd"><circle cx="52" cy="33" r="7" fill="#6aa55c"/><circle cx="54.5" cy="31" r="1.6" fill="#243"/><path d="M50 37q3 2 6 0" stroke="#243" stroke-width="1.2" fill="none" stroke-linecap="round"/></g><path d="M7 41C7 22 18 13 30 13s23 9 23 28z" class="sh"/><path d="M30 14v26M18 22l12 8 12-8M13 36l17-6 17 6" class="sp2" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span></label>`}
-function slowPlay(el){const lab=el.closest('.tort'),v=el.checked;lab.classList.add('mv','dis');clearTimeout(S._slt);S._slt=setTimeout(()=>{lab.classList.remove('mv');setSlow(v)},1700)}
+function slowPlay(el){const lab=el.closest('.tort'),v=el.checked;lab.classList.add('dis');clearTimeout(S._slt);clearTimeout(S._slm);clearTimeout(S._slm2);S._slm=setTimeout(()=>lab.classList.add('mv'),v?1000:0);S._slm2=setTimeout(()=>lab.classList.remove('mv'),v?3600:2600);S._slt=setTimeout(()=>{lab.classList.remove('mv');setSlow(v)},v?4300:3900)}
 function setSlow(v){S.slow=!!v;try{localStorage.setItem('kh_slow',v?'1':'0')}catch(e){}applySlow();rend();toast(v?'🐢 Slow mode on. Take your time.':'Slow mode off')}
 const rv=()=>{const sc=$('#sheet').scrollTop;if(S._lv)view(...S._lv);$('#sheet').scrollTop=sc};
 function focusStep(id,r){const dn=(S.sd||{})[id]||{},i=r.st.findIndex((x,j)=>!dn[j]);
